@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from 'react';
 import {
   View,
   ScrollView,
@@ -7,16 +7,16 @@ import {
   useWindowDimensions,
   Platform,
   BackHandler,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { useLocalSearchParams, router } from "expo-router";
-import { StatusBar } from "expo-status-bar";
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useLocalSearchParams, router } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import Animated, {
   ZoomIn,
   useReducedMotion,
   FadeInDown,
-} from "react-native-reanimated";
-import * as Haptics from "expo-haptics";
+} from 'react-native-reanimated';
+import * as Haptics from 'expo-haptics';
 import {
   Dices,
   Compass,
@@ -42,8 +42,8 @@ import {
   Play,
   Check,
   ChevronRight,
-} from "lucide-react-native";
-import { catalog, twistFor, type Quest } from "../src/catalog";
+} from 'lucide-react-native';
+import { catalog, twistFor, type Quest } from '../src/catalog';
 import {
   initial,
   eligible,
@@ -54,15 +54,15 @@ import {
   type Entry,
   type State,
   type Run,
-} from "../src/engine";
-import { read, write, useSound } from "../src/device";
-import { decode } from "../src/transfer";
-import { themeVariants, resolveAppearanceMode } from "../src/palettes";
-import { MachineArt, Stamp } from "../src/art";
-import { T, B, Card, Colors, Sheet, row, wrap } from "../src/ui";
-import { Passport, Explore, Journal, Editor, Tile, meta } from "../src/library";
-import { Controls, Settings } from "../src/settings";
-import { Invite, Vote, Active, Trio } from "../src/play";
+} from '../src/engine';
+import { read, write, useSound } from '../src/device';
+import { decode } from '../src/transfer';
+import { themeVariants, resolveAppearanceMode } from '../src/palettes';
+import { MachineArt, Stamp } from '../src/art';
+import { T, B, Card, Colors, Sheet, row, wrap } from '../src/ui';
+import { Passport, Explore, Journal, Editor, Tile, meta } from '../src/library';
+import { Controls, Settings } from '../src/settings';
+import { Invite, Vote, Active, Trio } from '../src/play';
 const symbols = [Dices, Zap, Shuffle, Layers, UsersRound, Route, Gift];
 type Deal = { cards: Quest[]; mode: string; twist: string };
 function load() {
@@ -77,17 +77,17 @@ export default function Home() {
   const [stored] = useState(load),
     [s, set] = useState<State>(stored || initial),
     [warn, say] = useState(
-      stored ? "" : "Local data unavailable. Reset in Settings to save again.",
+      stored ? '' : 'Local data unavailable. Reset in Settings to save again.',
     ),
     [canSave, allow] = useState(!!stored);
-  const [tab, select] = useState("Machine"),
-    [sheet, panel] = useState(""),
-    [mode, choose] = useState("Classic"),
+  const [tab, select] = useState('Machine'),
+    [sheet, panel] = useState(''),
+    [mode, choose] = useState('Classic'),
     [deal, show] = useState<Deal | null>(null),
     [last, remember] = useState<Deal | null>(null),
     [entry, journal] = useState<Entry>(),
     [rolling, spin] = useState(false),
-    [empty, error] = useState(""),
+    [empty, error] = useState(''),
     [playing, play] = useState(!!s.active);
   const { width, height } = useWindowDimensions(),
     wide = width >= 860,
@@ -111,10 +111,10 @@ export default function Home() {
     if (!canSave) return;
     try {
       write(JSON.stringify(s));
-      queueMicrotask(() => say(""));
+      queueMicrotask(() => say(''));
     } catch {
       queueMicrotask(() =>
-        say("Storage full or unavailable. Export your data before closing."),
+        say('Storage full or unavailable. Export your data before closing.'),
       );
     }
   }, [s, canSave]);
@@ -126,8 +126,8 @@ export default function Home() {
       spin(false);
       const data = decode(adventure);
       router.setParams({ adventure: undefined });
-      if (data?.kind !== "detour") {
-        error("This adventure link is invalid.");
+      if (data?.kind !== 'detour') {
+        error('This adventure link is invalid.');
         return;
       }
       const imported: Quest = {
@@ -136,16 +136,16 @@ export default function Home() {
         category: data.category,
         description: data.description,
         minutes: data.minutes,
-        id: "import-" + Date.now(),
-        family: "Squad Beacon",
-        deck: "Beacon Classics",
-        gear: "Check the invitation for supplies",
-        people: "Friends",
+        id: 'import-' + Date.now(),
+        family: 'Squad Beacon',
+        deck: 'Beacon Classics',
+        gear: 'Check the invitation for supplies',
+        people: 'Friends',
       };
-      show({ cards: [imported], mode: "Classic", twist: "" });
-      select("Machine");
+      show({ cards: [imported], mode: 'Classic', twist: '' });
+      select('Machine');
       play(false);
-      panel("");
+      panel('');
       remember(null);
     }, 0);
     return () => clearTimeout(timer);
@@ -157,32 +157,32 @@ export default function Home() {
     clearTimeout(delay.current);
     spin(false);
     select(name);
-    panel("");
-    error("");
+    panel('');
+    error('');
     top();
   }
   function home() {
-    nav("Machine");
+    nav('Machine');
     show(null);
     play(false);
     remember(null);
   }
   useEffect(() => {
-    const h = BackHandler.addEventListener("hardwareBackPress", () => {
-      if (tab === "Machine" && !deal && !run && !rolling) return false;
+    const h = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (tab === 'Machine' && !deal && !run && !rolling) return false;
       home();
       return true;
     });
     return () => h.remove();
   });
   function open(x: Quest) {
-    nav("Machine");
+    nav('Machine');
     play(false);
     remember(null);
-    show({ cards: [x], mode: "Classic", twist: "" });
+    show({ cards: [x], mode: 'Classic', twist: '' });
   }
   function buzz() {
-    if (s.haptics && Platform.OS !== "web")
+    if (s.haptics && Platform.OS !== 'web')
       void Haptics.selectionAsync().catch(() => {});
   }
   function roll() {
@@ -190,9 +190,9 @@ export default function Home() {
     const source = s.customRoll ? pool : catalog;
     const cards = draw(
       source,
-      deal?.cards.length === 1
-        ? { ...s, recent: [deal.cards[0], ...s.recent] }
-        : s,
+      deal?.cards.length === 1 ?
+        { ...s, recent: [deal.cards[0], ...s.recent] }
+      : s,
       mode,
     );
     if (
@@ -200,36 +200,36 @@ export default function Home() {
       cards.length === 1 &&
       deal.cards[0].id === cards[0].id
     ) {
-      error("Only this idea matches. Change a preference to see more.");
+      error('Only this idea matches. Change a preference to see more.');
       top();
       return;
     }
     if (!cards.length) {
       error(
-        (mode === "Adventure Chain"
-          ? "A chain needs three different games in one setting within your total time and budget."
-          : mode === "Pass & Play" || mode === "Pick Three"
-            ? "This mode needs three matching ideas" +
-              (mode === "Pass & Play" ? " and at least two players." : ".")
-            : "No ideas match these preferences.") +
-          " Try changing " +
+        (mode === 'Adventure Chain' ?
+          'A chain needs three different games in one setting within your total time and budget.'
+        : mode === 'Pass & Play' || mode === 'Pick Three' ?
+          'This mode needs three matching ideas' +
+          (mode === 'Pass & Play' ? ' and at least two players.' : '.')
+        : 'No ideas match these preferences.') +
+          ' Try changing ' +
           [
-            f.time !== "Any" ? "time" : "",
-            f.budget !== "Any" ? "budget" : "",
-            f.place !== "Any" ? "setting" : "",
-            f.who !== "Anyone" ? "group size" : "",
-            f.vibe !== "Any" ? "vibe" : "",
-            s.exclude.length ? "skipped decks" : "",
+            f.time !== 'Any' ? 'time' : '',
+            f.budget !== 'Any' ? 'budget' : '',
+            f.place !== 'Any' ? 'setting' : '',
+            f.who !== 'Anyone' ? 'group size' : '',
+            f.vibe !== 'Any' ? 'vibe' : '',
+            s.exclude.length ? 'skipped decks' : '',
           ]
             .filter(Boolean)
-            .join(", ")
-            .replace(/^$/, "your filters") +
-          ".",
+            .join(', ')
+            .replace(/^$/, 'your filters') +
+          '.',
       );
       top();
       return;
     }
-    error("");
+    error('');
     remember(deal);
     show(null);
     spin(true);
@@ -242,7 +242,7 @@ export default function Home() {
         buzz();
         show({
           cards,
-          twist: mode === "Chaos" ? twistFor(cards[0]) : "",
+          twist: mode === 'Chaos' ? twistFor(cards[0]) : '',
           mode,
         });
         update({
@@ -252,13 +252,15 @@ export default function Home() {
           ].slice(0, 24),
         });
       },
-      reduced ? 0 : s.fast ? 210 : 760,
+      reduced ? 0
+      : s.fast ? 210
+      : 760,
     );
   }
   function start() {
     if (!deal) return;
     if (s.active) {
-      panel("Adventure in progress");
+      panel('Adventure in progress');
       return;
     }
     begin(deal);
@@ -270,7 +272,7 @@ export default function Home() {
     play(true);
     show(null);
     remember(null);
-    panel("");
+    panel('');
     top();
   }
   function active(next: Run | null) {
@@ -284,22 +286,21 @@ export default function Home() {
       date: Date.now(),
       mode: run.mode,
       twist: run.twist,
-      note: "",
-      photo: "",
+      note: '',
+      photo: '',
     };
     const step = run.step + 1,
       next = run.cards[step];
     update({
       log: [e, ...s.log],
-      active: next
-        ? { ...run, step, end: 0, remaining: next.minutes * 60000 }
-        : null,
+      active:
+        next ? { ...run, step, end: 0, remaining: next.minutes * 60000 } : null,
     });
     buzz();
     journal(e);
-    panel("Stamp collected");
+    panel('Stamp collected');
     if (!next) {
-      select("Passport");
+      select('Passport');
       play(false);
     }
     top();
@@ -311,22 +312,20 @@ export default function Home() {
     day = Math.floor(
       Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000,
     );
-  const dailyPool = eligible(catalog, s, "Classic");
+  const dailyPool = eligible(catalog, s, 'Classic');
   const daily = dailyPool[(day * 137) % dailyPool.length];
   const prefs = [
-    f.time === "Any" ? "Any time" : f.time + " min",
-    f.budget === "Any"
-      ? "Any budget"
-      : f.budget === "0"
-        ? "Free"
-        : "$" + f.budget,
-    f.vibe === "Any" ? "Any vibe" : f.vibe,
-  ].join("  ·  ");
+    f.time === 'Any' ? 'Any time' : f.time + ' min',
+    f.budget === 'Any' ? 'Any budget'
+    : f.budget === '0' ? 'Free'
+    : '$' + f.budget,
+    f.vibe === 'Any' ? 'Any vibe' : f.vibe,
+  ].join('  ·  ');
   const controls = () => {
-    error("");
-    panel("Preferences");
+    error('');
+    panel('Preferences');
   };
-  const invite = () => panel("Invite on Squad Beacon");
+  const invite = () => panel('Invite on Squad Beacon');
   const pick = (x: Quest) => {
     if (deal) {
       remember(deal);
@@ -344,7 +343,7 @@ export default function Home() {
           go={() => {
             show(last);
             remember(null);
-            error("");
+            error('');
             top();
           }}
         />
@@ -361,7 +360,7 @@ export default function Home() {
         <T color={c.muted}>Make today a little less predictable.</T>
       </View>
       <View style={{ ...row, gap: 5 }}>
-        {["Anyone", "Solo", "Duo", "Group"].map((v) => (
+        {['Anyone', 'Solo', 'Duo', 'Group'].map((v) => (
           <Pressable
             key={v}
             accessibilityRole="button"
@@ -371,7 +370,7 @@ export default function Home() {
             style={{
               ...row,
               gap: 4,
-              justifyContent: "center",
+              justifyContent: 'center',
               flex: 1,
               minHeight: 41,
               borderRadius: 24,
@@ -399,13 +398,13 @@ export default function Home() {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Choose mode"
-          onPress={() => panel("Choose mode")}
+          onPress={() => panel('Choose mode')}
           style={{
             ...row,
-            alignSelf: "center",
+            alignSelf: 'center',
             minHeight: 40,
             borderRadius: 22,
-            borderColor: c.heroAccent + "55",
+            borderColor: c.heroAccent + '55',
             borderWidth: 1,
             paddingHorizontal: 15,
           }}
@@ -425,7 +424,7 @@ export default function Home() {
         >
           <MachineArt
             color={c.heroAccent}
-            accent={look === "dark" ? c.secondary : "#bdb3ff"}
+            accent={look === 'dark' ? c.secondary : '#bdb3ff'}
           />
         </Animated.View>
         <T center color={c.heroText} size={14}>
@@ -437,7 +436,7 @@ export default function Home() {
         flat
         small={small}
         icon={SlidersHorizontal}
-        label={small ? "Adjust preferences" : prefs}
+        label={small ? 'Adjust preferences' : prefs}
         go={controls}
       />
     </View>
@@ -447,7 +446,7 @@ export default function Home() {
       {s.active && (
         <B
           icon={Play}
-          label={"Resume " + s.active.cards[s.active.step].title}
+          label={'Resume ' + s.active.cards[s.active.step].title}
           go={() => {
             play(true);
             top();
@@ -484,7 +483,7 @@ export default function Home() {
     </View>
   );
 
-  const mystery = deal?.mode === "Mystery",
+  const mystery = deal?.mode === 'Mystery',
     soloCard = deal && q && (
       <Animated.View
         entering={reduced ? undefined : FadeInDown.duration(240)}
@@ -495,7 +494,7 @@ export default function Home() {
           <View style={row}>
             <View style={{ flex: 1 }}>
               <T cap color={c.secondary}>
-                {mystery ? "Mystery adventure" : q.deck}
+                {mystery ? 'Mystery adventure' : q.deck}
               </T>
             </View>
             {!mystery && (
@@ -503,19 +502,20 @@ export default function Home() {
                 hidden
                 icon={Heart}
                 selected={saved}
-                label={saved ? "Unsave" : "Save"}
+                label={saved ? 'Unsave' : 'Save'}
                 go={() =>
                   update({
-                    saved: saved
-                      ? s.saved.filter((x) => x.id !== q.id)
+                    saved:
+                      saved ?
+                        s.saved.filter((x) => x.id !== q.id)
                       : [q, ...s.saved],
                   })
                 }
               />
             )}
           </View>
-          <View style={{ alignSelf: "center" }}>
-            <Stamp deck={mystery ? "" : q.deck} size={96} />
+          <View style={{ alignSelf: 'center' }}>
+            <Stamp deck={mystery ? '' : q.deck} size={96} />
           </View>
           {!mystery && q.family !== q.title && (
             <T center cap color={c.green}>
@@ -523,22 +523,22 @@ export default function Home() {
             </T>
           )}
           <T center size={26} bold>
-            {mystery ? "Go in blind?" : q.title}
+            {mystery ? 'Go in blind?' : q.title}
           </T>
           <T center bold color={c.muted}>
-            {q.id.startsWith("import-")
-              ? q.minutes + " min · Check costs with host"
-              : meta(q)}
+            {q.id.startsWith('import-') ?
+              q.minutes + ' min · Check costs with host'
+            : meta(q)}
           </T>
           {!mystery && <T size={17}>{q.description}</T>}
-          {!q.id.startsWith("import-") && (
+          {!q.id.startsWith('import-') && (
             <T color={c.muted} size={14}>
-              {q.people} · {q.energy} ·{" "}
-              {q.seated ? "Seated option" : "Movement needed"}
-              {q.travel ? " · Travel required" : ""}
+              {q.people} · {q.energy} ·{' '}
+              {q.seated ? 'Seated option' : 'Movement needed'}
+              {q.travel ? ' · Travel required' : ''}
             </T>
           )}
-          {q.gear !== "None" && <T size={14}>Supplies · {q.gear}</T>}
+          {q.gear !== 'None' && <T size={14}>Supplies · {q.gear}</T>}
           {!!deal.twist && (
             <Card tint>
               <T cap color={c.secondary}>
@@ -548,7 +548,7 @@ export default function Home() {
               <B
                 small
                 label="Remove twist"
-                go={() => show({ ...deal, twist: "" })}
+                go={() => show({ ...deal, twist: '' })}
               />
             </Card>
           )}
@@ -556,7 +556,7 @@ export default function Home() {
         <B
           solid
           icon={Play}
-          label={mystery ? "Reveal adventure" : "Let’s do it!"}
+          label={mystery ? 'Reveal adventure' : 'Let’s do it!'}
           go={start}
         />
         {!mystery && (
@@ -565,13 +565,13 @@ export default function Home() {
               <B
                 flex
                 icon={WandSparkles}
-                label={deal.twist ? "New twist" : "Add a twist"}
+                label={deal.twist ? 'New twist' : 'Add a twist'}
                 go={() => {
                   buzz();
                   show({ ...deal, twist: twistFor(q, deal.twist) });
                 }}
               />
-              <B icon={Pencil} label="Edit" go={() => panel("Edit idea")} />
+              <B icon={Pencil} label="Edit" go={() => panel('Edit idea')} />
             </View>
             <B
               icon={RadioTower}
@@ -595,23 +595,23 @@ export default function Home() {
       </Animated.View>
     );
   const page =
-    tab === "Explore" ? (
+    tab === 'Explore' ?
       <Explore
         s={s}
         pool={pool}
         open={open}
-        add={() => panel("Create an adventure")}
+        add={() => panel('Create an adventure')}
       />
-    ) : tab === "Passport" ? (
+    : tab === 'Passport' ?
       <Passport
         s={s}
         open={open}
         journal={(e) => {
           journal(e);
-          panel("Edit memory");
+          panel('Edit memory');
         }}
       />
-    ) : run ? (
+    : run ?
       <Active
         key={run.step}
         run={run}
@@ -619,65 +619,59 @@ export default function Home() {
         finish={finish}
         invite={invite}
       />
-    ) : rolling ? (
-      <Rolling reduced={reduced} />
-    ) : !deal ? (
+    : rolling ? <Rolling reduced={reduced} />
+    : !deal ?
       <View
-        style={{ gap: wide ? 32 : 6, flexDirection: wide ? "row" : "column" }}
+        style={{ gap: wide ? 32 : 6, flexDirection: wide ? 'row' : 'column' }}
       >
         {main}
         {extra}
       </View>
-    ) : deal.cards.length === 1 ? (
-      soloCard
-    ) : (
-      <>
-        {deal.mode === "Pass & Play" ? (
+    : deal.cards.length === 1 ? soloCard
+    : <>
+        {deal.mode === 'Pass & Play' ?
           <Vote cards={deal.cards} pick={pick} />
-        ) : (
-          <Trio
+        : <Trio
             cards={deal.cards}
-            chain={deal.mode === "Adventure Chain"}
+            chain={deal.mode === 'Adventure Chain'}
             pick={pick}
             start={start}
           />
-        )}
+        }
         {reroll}
-      </>
-    );
-  const back = tab === "Machine" && !!(deal || run || rolling);
-  const close = () => panel("");
+      </>;
+  const back = tab === 'Machine' && !!(deal || run || rolling);
+  const close = () => panel('');
   return (
     <Colors.Provider value={c}>
       <SafeAreaView style={{ flex: 1, backgroundColor: c.bg }}>
-        <StatusBar style={look === "dark" ? "light" : "dark"} />
+        <StatusBar style={look === 'dark' ? 'light' : 'dark'} />
         <View
           style={{
             ...row,
-            width: "100%",
+            width: '100%',
             maxWidth: wide ? 1000 : 590,
-            alignSelf: "center",
+            alignSelf: 'center',
             paddingHorizontal: small ? 12 : 20,
             paddingVertical: 8,
           }}
         >
-          {back ? (
+          {back ?
             <B hidden label="Back" icon={ArrowLeft} go={home} />
-          ) : (
-            <View
+          : <View
               style={{
                 width: 38,
                 height: 38,
-                alignItems: "center",
-                justifyContent: "center",
+                alignItems: 'center',
+                justifyContent: 'center',
                 borderRadius: 13,
                 backgroundColor: c.green,
-                transform: [{ rotate: "-8deg" }],
+                transform: [{ rotate: '-8deg' }],
               }}
             >
               <Dices size={24} color={c.onPrimary} />
             </View>
-          )}
+          }
           <View style={{ flex: 1 }}>
             <T size={23} bold>
               Detour
@@ -687,7 +681,7 @@ export default function Home() {
             hidden
             icon={Settings2}
             label="Settings"
-            go={() => panel("Settings")}
+            go={() => panel('Settings')}
           />
         </View>
         <ScrollView
@@ -695,9 +689,9 @@ export default function Home() {
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{
             paddingHorizontal: small ? 12 : 20,
-            width: "100%",
-            maxWidth: wide && tab === "Machine" && !deal && !run ? 1000 : 590,
-            alignSelf: "center",
+            width: '100%',
+            maxWidth: wide && tab === 'Machine' && !deal && !run ? 1000 : 590,
+            alignSelf: 'center',
             paddingTop: wide ? 28 : 9,
             paddingBottom: 34,
             gap: 14,
@@ -723,11 +717,11 @@ export default function Home() {
             style={{
               ...row,
               maxWidth: 570,
-              width: "100%",
-              alignSelf: "center",
+              width: '100%',
+              alignSelf: 'center',
             }}
           >
-            {["Machine", "Explore", "Passport"].map((v, i) => {
+            {['Machine', 'Explore', 'Passport'].map((v, i) => {
               const Symbol = [Dices, Compass, BookOpen][i],
                 fg = tab === v ? c.green : c.muted;
               return (
@@ -737,7 +731,7 @@ export default function Home() {
                   accessibilityState={{ selected: tab === v }}
                   onPress={() => nav(v)}
                   style={{
-                    alignItems: "center",
+                    alignItems: 'center',
                     flex: 1,
                     gap: 3,
                     paddingVertical: 10,
@@ -754,7 +748,7 @@ export default function Home() {
         </View>
         {!!sheet && (
           <Sheet key={sheet} title={sheet} close={close}>
-            {sheet === "Settings" ? (
+            {sheet === 'Settings' ?
               <Settings
                 s={s}
                 update={update}
@@ -764,14 +758,14 @@ export default function Home() {
                   home();
                 }}
               />
-            ) : sheet === "Preferences" ? (
+            : sheet === 'Preferences' ?
               <Controls
                 s={s}
                 update={update}
                 names={[...new Set(pool.map((x) => x.deck))]}
                 done={close}
               />
-            ) : sheet === "Choose mode" ? (
+            : sheet === 'Choose mode' ?
               modes.map((name, i) => {
                 const Symbol = symbols[i];
                 return (
@@ -781,7 +775,7 @@ export default function Home() {
                     tint={mode === name}
                     go={() => {
                       choose(name);
-                      error("");
+                      error('');
                       close();
                     }}
                   >
@@ -798,14 +792,14 @@ export default function Home() {
                   </Card>
                 );
               })
-            ) : sheet === "Create an adventure" ? (
+            : sheet === 'Create an adventure' ?
               <Editor
                 save={(x) => {
                   update({ custom: [x, ...s.custom] });
                   open(x);
                 }}
               />
-            ) : sheet === "Edit idea" && deal ? (
+            : sheet === 'Edit idea' && deal ?
               <Editor
                 source={q}
                 save={(x) => {
@@ -817,13 +811,13 @@ export default function Home() {
                   close();
                 }}
               />
-            ) : sheet === "Invite on Squad Beacon" && q ? (
+            : sheet === 'Invite on Squad Beacon' && q ?
               <Invite
                 q={q}
                 ping={s.ping}
-                twist={run?.twist || deal?.twist || ""}
+                twist={run?.twist || deal?.twist || ''}
               />
-            ) : sheet === "Adventure in progress" && deal ? (
+            : sheet === 'Adventure in progress' && deal ?
               <>
                 <T>
                   Starting this will end the current adventure without a stamp.
@@ -838,7 +832,7 @@ export default function Home() {
                   }}
                 />
               </>
-            ) : entry ? (
+            : entry ?
               <Journal
                 entry={entry}
                 save={(e) => {
@@ -848,7 +842,7 @@ export default function Home() {
                   close();
                 }}
               />
-            ) : null}
+            : null}
           </Sheet>
         )}
       </SafeAreaView>
@@ -863,17 +857,15 @@ function Rolling({ reduced }: { reduced: boolean }) {
     return () => clearInterval(id);
   }, [reduced]);
   return (
-    <View style={{ alignItems: "center", paddingVertical: 80, gap: 20 }}>
+    <View style={{ alignItems: 'center', paddingVertical: 80, gap: 20 }}>
       <Animated.View
         key={i}
         entering={reduced ? undefined : ZoomIn.duration(85)}
-        style={{ transform: [{ rotate: i * 35 + "deg" }] }}
+        style={{ transform: [{ rotate: i * 35 + 'deg' }] }}
       >
-        {i % 2 ? (
+        {i % 2 ?
           <Stamp deck={catalog[(i * 30) % catalog.length].deck} size={120} />
-        ) : (
-          <Dices size={120} color="#f0b434" />
-        )}
+        : <Dices size={120} color="#f0b434" />}
       </Animated.View>
       <T bold size={22}>
         Rolling…
