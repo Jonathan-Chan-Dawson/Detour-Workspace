@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "Detour",
+    "slug": "detour",
+    "version": "1.0.0",
+    "scheme": "detour",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "com.squadbeacon.detour",
+      "supportsTablet": true,
+      "icon": {
+        "dark": "./assets/dark.png",
+        "light": "./assets/icon.png"
+      },
+      "infoPlist": {
+        "LSApplicationQueriesSchemes": [
+          "squadbeacon"
+        ]
+      }
+    },
+    "android": {
+      "package": "com.squadbeacon.detour",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/foreground.png",
+        "backgroundColor": "#1b1a26"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "imageWidth": 200,
+          "backgroundColor": "#1b1a26"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose a photo for your private adventure journal.",
+          "microphonePermission": false,
+          "cameraPermission": false
+        }
+      ],
+      "expo-notifications"
+    ]
+  }
+}
